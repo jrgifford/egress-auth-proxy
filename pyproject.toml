@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egress-auth-proxy"
+version = "0.1.0"
+description = "LangSmith-compatible MITM egress proxy that injects auth headers per host rule."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "James Gifford" }]
+requires-python = ">=3.11"
+dependencies = [
+    "mitmproxy>=11",
+    "aiohttp>=3.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-aiohttp>=1.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+eap = "egress_auth_proxy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
