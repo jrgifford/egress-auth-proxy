@@ -34,3 +34,8 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+# pytest-aiohttp 1.x builds on pytest-asyncio; auto mode collects bare
+# `async def test_*` without per-test markers.
+asyncio_mode = "auto"
